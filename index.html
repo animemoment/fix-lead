@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fix-lead.ru — Ремонт форм заявок, мобильной вёрстки и 152-ФЗ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FFFFFF;
+      --surface-alt: #ECE8DF;
+      --ink: #141413;
+      --ink-muted: #5A5751;
+      --border: #D5D0C5;
+      --border-strong: #141413;
+      --err: #D9381E;
+      --err-bg: #FDF0ED;
+      --ok: #157F3D;
+      --ok-bg: #ECF8F0;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--err);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: #FFF !important;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 13px !important;
+    }
+    .nav-cta:hover { background: #2D2C29; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.15s;
+      font-family: var(--sans);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFF;
+    }
+    .btn-primary:hover { background: #2C2B28; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Interactive Diagnostic Widget */
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--border);
+    }
+    .diag-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .diag-url {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 3px;
+      color: var(--ink-muted);
+    }
+    .mode-btn.active-err {
+      background: var(--err);
+      color: #FFF;
+    }
+    .mode-btn.active-ok {
+      background: var(--ok);
+      color: #FFF;
+    }
+    .diag-body {
+      padding: 20px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .status-err {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid #F4C3BA;
+    }
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #B7E4C7;
+    }
+    .mock-form-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      background: #FAF9F6;
+      position: relative;
+    }
+    .mock-field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 14px;
+      margin-bottom: 10px;
+      background: #FFF;
+    }
+    .mock-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .mock-submit {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--ink);
+      color: #FFF;
+    }
+    .mock-log {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .mock-log.err {
+      background: var(--err-bg);
+      color: var(--err);
+      border-left: 3px solid var(--err);
+    }
+    .mock-log.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-left: 3px solid var(--ok);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.025em;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .sec-desc {
+      max-width: 440px;
+      color: var(--ink-muted);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Cases Grid */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .case-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .case-card h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      margin: 6px 0 12px;
+      line-height: 1.25;
+    }
+    .diff-row {
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .diff-before {
+      background: var(--err-bg);
+      border-left: 3px solid var(--err);
+    }
+    .diff-after {
+      background: var(--ok-bg);
+      border-left: 3px solid var(--ok);
+    }
+    .diff-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .case-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 20px; }
+    .slider-group:last-child { margin-bottom: 0; }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .slider-val {
+      font-family: var(--mono);
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    .calc-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px;
+    }
+    .calc-num {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700;
+      color: var(--err);
+      line-height: 1.1;
+      margin: 6px 0 10px;
+    }
+    .calc-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Pricing */
+    .price-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--border);
+    }
+    .price-amount {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 10px 0 14px;
+    }
+    .price-ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .price-ul li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .price-ul li:last-child { border-bottom: none; }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+    }
+    .step-n {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--err);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .step-box h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-family: var(--display);
+    }
+    .step-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .foot-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .foot-mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .foot-links a {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 8px 8px 0 rgba(20, 20, 19, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFF;
+      padding: 11px 16px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 13px;
+      display: none;
+      z-index: 120;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cases-grid, .price-list, .calc-box, .process-grid {
+        grid-template-columns: 1fr;
+      }
+      nav a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" id="brandDot"></span>
+        fix-lead.ru
+      </a>
+      <nav>
+        <a href="#cases">Примеры</a>
+        <a href="#calc">Потери</a>
+        <a href="#pricing">Цены</a>
+        <a href="#process">Как работаю</a>
+        <a href="#contact" class="nav-cta">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">Технический ремонт сайтов · Самозанятый (НПД)</span>
+          <h1>Чиню сломанные формы заявок и вёрстку, пока они не сожгли ваш бюджет</h1>
+          <p class="hero-sub">
+            Если реклама или карты приводят людей на сайт, а кнопка «Записаться» выдаёт ошибку или перекрыта окном на телефоне — вы теряете готовых клиентов каждый день. Исправляю за 1–2 дня с договором и чеком.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="openRequestBtn">Отправить сайт на проверку</button>
+            <a href="https://t.me/+79172546029" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Написать в Telegram</a>
+          </div>
+          <div class="hero-meta">
+            <span>Договор и чек (6% НПД)</span>
+            <span>Оплата после проверки на вашем сайте</span>
+            <span>Без переделки всего сайта</span>
+          </div>
+        </div>
+
+        <div class="diag-card" aria-label="Симулятор проверки формы на сайте">
+          <div class="diag-bar">
+            <span class="diag-url">clinic-example.ru/zapis</span>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active-err" id="btnBroken">До починки</button>
+              <button type="button" class="mode-btn" id="btnFixed">После</button>
+            </div>
+          </div>
+          <div class="diag-body">
+            <div id="statusBadge" class="status-pill status-err">HTTP 404 · Форма не найдена</div>
+            <form class="mock-form-box" id="simForm">
+              <input type="text" class="mock-field" placeholder="Ваше имя" value="Мария" readonly>
+              <input type="text" class="mock-field" placeholder="Телефон" value="+7 (999) 123-45-67" readonly>
+              <label class="mock-check">
+                <input type="checkbox" id="simConsent">
+                <span id="simConsentText">Согласие на обработку персональных данных (без ссылки на политику)</span>
+              </label>
+              <button type="submit" class="mock-submit" id="simSubmit">Записаться на приём</button>
+            </form>
+            <div id="simLog" class="mock-log err">
+              Нажмите «Записаться на приём», чтобы увидеть, что сейчас происходит у клиента.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">01 / ТИПОВЫЕ ПОЛОМКИ</span>
+            <h2>Что именно ломается на живых сайтах</h2>
+          </div>
+          <p class="sec-desc">Обычно владелец даже не знает о проблеме: с компьютера главная страница открывается, а реальные заявки с телефона уходят в пустоту.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div>
+              <span class="case-tag">WordPress / Contact Form 7</span>
+              <h3>«Контактная форма не найдена»</h3>
+              <div class="diff-row diff-before">
+                <span class="diff-label">БЫЛО</span>
+                После обновления плагина или удаления шорткода все формы записи внизу страниц и у врачей выдают ошибку.
+              </div>
+              <div class="diff-row diff-after">
+                <span class="diff-label">СТАЛО</span>
+                Формы восстановлены, настроена мгновенная отправка заявок в Telegram администратора и дублирование на почту.
+              </div>
+            </div>
+            <div class="case-foot">
+              <span>Срок: 1 день</span>
+              <span>От 5 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <span class="case-tag">Мобильная версия / UX</span>
+              <h3>Незакрываемое окно на смартфоне</h3>
+              <div class="diff-row diff-before">
+                <span class="diff-label">БЫЛО</span>
+                На экране телефона всплывает виджет или баннер, крестик уехал за край — пользователь не может нажать телефон или запись.
+              </div>
+              <div class="diff-row diff-after">
+                <span class="diff-label">СТАЛО</span>
+                Поправлены CSS-стили и адаптация под мобильные экраны (360–430 px), кнопка звонка закреплена в зоне пальца.
+              </div>
+            </div>
+            <div class="case-foot">
+              <span>Срок: 1 день</span>
+              <span>От 4 000 ₽</span>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <span class="case-tag">152-ФЗ и доверие</span>
+              <h3>Ошибки в политике и SSL-сертификате</h3>
+              <div class="diff-row diff-before">
+                <span class="diff-label">БЫЛО</span>
+                В формах нет чекбокса согласия с 152-ФЗ, на сайте висят PHP-предупреждения или браузер ругается на небезопасное соединение.
+              </div>
+              <div class="diff-row diff-after">
+                <span class="diff-label">СТАЛО</span>
+                Чекбокс и ссылка на политику добавлены во все формы, убран отладочный вывод ошибок, подключён HTTPS.
+              </div>
+            </div>
+            <div class="case-foot">
+              <span>Срок: 1–2 дня</span>
+              <span>От 6 000 ₽</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">02 / ЭКОНОМИКА</span>
+            <h2>Сколько денег утекает через одну сломанную форму</h2>
+          </div>
+          <p class="sec-desc">Прикиньте на своих цифрах. Починка формы почти всегда дешевле одного потерянного клиента.</p>
+        </div>
+
+        <div class="calc-box">
+          <div>
+            <div class="slider-group">
+              <div class="slider-top">
+                <span>Средний чек вашего клиента</span>
+                <span class="slider-val" id="valCheck">4 500 ₽</span>
+              </div>
+              <input type="range" id="rangeCheck" min="1500" max="30000" step="500" value="4500">
+            </div>
+            <div class="slider-group">
+              <div class="slider-top">
+                <span>Недошедших заявок в месяц (даже если 1–2 в неделю)</span>
+                <span class="slider-val" id="valLeads">6 заявок</span>
+              </div>
+              <input type="range" id="rangeLeads" min="2" max="30" step="1" value="6">
+            </div>
+          </div>
+          <div class="calc-result">
+            <span class="case-tag">Упущенная выручка в месяц</span>
+            <div class="calc-num" id="calcLoss">27 000 ₽</div>
+            <p class="calc-note" id="calcNote">
+              Комплексный ремонт (9 500 ₽) окупается примерно с 3 спасённых записей.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">03 / СТОИМОСТЬ</span>
+            <h2>Прозрачные пакеты без «абонентки»</h2>
+          </div>
+          <p class="sec-desc">Называю точную цену до начала работ. Никаких почасовых накруток и навязанной поддержки.</p>
+        </div>
+
+        <div class="price-list">
+          <div class="price-card">
+            <div>
+              <span class="case-tag">Точечная правка</span>
+              <div class="price-amount">5 000 ₽</div>
+              <ul class="price-ul">
+                <li>Починка 1–2 сломанных форм или писем</li>
+                <li>Проверка доставки заявок на почту</li>
+                <li>Тест на компьютере и смартфоне</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary choose-plan" data-plan="Точечная правка (5 000 ₽)">Выбрать задачу</button>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="case-tag">Комплекс «Лиды под ключ»</span>
+              <div class="price-amount">9 500 ₽</div>
+              <ul class="price-ul">
+                <li>Ремонт всех форм записи на сайте</li>
+                <li>Уведомления о заявках в Telegram админу</li>
+                <li>Правка мобильной вёрстки и попапов</li>
+                <li>Чекбоксы и базовая настройка 152-ФЗ</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary choose-plan" data-plan="Комплекс «Лиды под ключ» (9 500 ₽)">Выбрать комплекс</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="case-tag">Обновление страницы / лендинг</span>
+              <div class="price-amount">от 15 000 ₽</div>
+              <ul class="price-ul">
+                <li>Чистая быстрая страница под рекламу</li>
+                <li>Адаптив под смартфоны и Яндекс Карты</li>
+                <li>Рабочие формы, аналитика, SSL</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary choose-plan" data-plan="Обновление страницы / лендинг (от 15 000 ₽)">Обсудить задачу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">04 / ПОРЯДОК РАБОТЫ</span>
+            <h2>Как всё проходит на практике</h2>
+          </div>
+          <p class="sec-desc">Без созвонов на два часа и сложных ТЗ.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step-box">
+            <span class="step-n">ШАГ 01</span>
+            <h4>Короткий разбор</h4>
+            <p>Вы скидываете ссылку на сайт. Я за 15 минут показываю скриншоты поломок и называю точную цену.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-n">ШАГ 02</span>
+            <h4>Договор и доступ</h4>
+            <p>Фиксируем объём работ в простом договоре (для ООО/ИП). Делаю резервную копию сайта перед правками.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-n">ШАГ 03</span>
+            <h4>Исправление и тест</h4>
+            <p>Чиню формы, вёрстку и уведомления. Вместе с вашим администратором отправляем тестовую заявку с телефона.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-n">ШАГ 04</span>
+            <h4>Оплата и чек</h4>
+            <p>После того как вы видите рабочий результат, переводите оплату и получаете официальный чек из «Мой налог».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap foot-grid">
+      <div>
+        <div class="foot-mono">fix-lead.ru · Баев Самир Ленарович</div>
+        <p style="margin: 8px 0 0;">Самозанятый (НПД) · ИНН: 165128993000 · Республика Татарстан</p>
+      </div>
+      <div>
+        <div class="foot-mono">Для ООО и ИП — договор оказания услуг и официальный чек с вашим ИНН.</div>
+        <div class="foot-links">
+          <a href="tel:+79172546029">+7 (917) 254-60-29</a>
+          <a href="https://t.me/+79172546029" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="mailto:hello@fix-lead.ru">hello@fix-lead.ru</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle" style="font-family: var(--display); font-size: 20px;">Проверить сайт</strong>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть">×</button>
+      </div>
+      <form id="contactForm">
+        <input type="text" class="mock-field" id="userSite" placeholder="Адрес вашего сайта (например, clinic.ru)" required>
+        <input type="text" class="mock-field" id="userContact" placeholder="Куда ответить (Telegram или телефон)" required>
+        <input type="text" class="mock-field" id="userPlan" placeholder="Задача" value="Бесплатный экспресс-аудит форм">
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Скопировать заявку и открыть Telegram</button>
+          <a href="tel:+79172546029" class="btn btn-secondary" style="width: 100%;">Позвонить: +7 (917) 254-60-29</a>
+        </div>
+      </form>
+      <p style="font-size: 12px; color: var(--ink-muted); margin: 12px 0 0;">
+        Текст заявки автоматически скопируется в буфер обмена — останется просто вставить в чат.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    (function () {
+      var mode = 'broken';
+      var btnBroken = document.getElementById('btnBroken');
+      var btnFixed = document.getElementById('btnFixed');
+      var statusBadge = document.getElementById('statusBadge');
+      var simLog = document.getElementById('simLog');
+      var simConsent = document.getElementById('simConsent');
+      var simConsentText = document.getElementById('simConsentText');
+      var brandDot = document.getElementById('brandDot');
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        if (mode === 'broken') {
+          btnBroken.className = 'mode-btn active-err';
+          btnFixed.className = 'mode-btn';
+          statusBadge.className = 'status-pill status-err';
+          statusBadge.textContent = 'HTTP 404 · Форма не найдена';
+          simConsentText.textContent = 'Согласие на обработку персональных данных (без ссылки на политику)';
+          simConsent.checked = false;
+          simLog.className = 'mock-log err';
+          simLog.textContent = 'Нажмите «Записаться на приём», чтобы увидеть, что сейчас происходит у клиента.';
+          brandDot.style.background = 'var(--err)';
+        } else {
+          btnBroken.className = 'mode-btn';
+          btnFixed.className = 'mode-btn active-ok';
+          statusBadge.className = 'status-pill status-ok';
+          statusBadge.textContent = 'HTTP 200 · Заявки идут в Telegram и на почту';
+          simConsentText.textContent = 'Я согласен(а) с политикой обработки персональных данных (152-ФЗ)';
+          simConsent.checked = true;
+          simLog.className = 'mock-log ok';
+          simLog.textContent = 'Нажмите «Записаться на приём», чтобы проверить обновлённую отправку.';
+          brandDot.style.background = 'var(--ok)';
+        }
+      }
+
+      btnBroken.addEventListener('click', function () { setMode('broken'); });
+      btnFixed.addEventListener('click', function () { setMode('fixed'); });
+
+      document.getElementById('simForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (mode === 'broken') {
+          simLog.className = 'mock-log err';
+          simLog.textContent = 'Ошибка: Контактная форма не найдена. Клиент закрыл вкладку и ушёл к конкурентам.';
+        } else {
+          if (!simConsent.checked) {
+            simLog.className = 'mock-log err';
+            simLog.textContent = 'Поставьте галочку согласия с 152-ФЗ перед отправкой.';
+            return;
+          }
+          simLog.className = 'mock-log ok';
+          simLog.textContent = 'Готово за 0.3 сек: заявка (Мария, +7 999 123-45-67) доставлена в Telegram администратора.';
+        }
+      });
+
+      // Calculator
+      var rangeCheck = document.getElementById('rangeCheck');
+      var rangeLeads = document.getElementById('rangeLeads');
+      var valCheck = document.getElementById('valCheck');
+      var valLeads = document.getElementById('valLeads');
+      var calcLoss = document.getElementById('calcLoss');
+      var calcNote = document.getElementById('calcNote');
+
+      function updateCalc() {
+        var check = Number(rangeCheck.value);
+        var leads = Number(rangeLeads.value);
+        var loss = check * leads;
+        valCheck.textContent = check.toLocaleString('ru-RU') + ' ₽';
+        valLeads.textContent = leads + ' заявок';
+        calcLoss.textContent = loss.toLocaleString('ru-RU') + ' ₽';
+        var needed = Math.max(1, Math.ceil(9500 / check));
+        calcNote.textContent = 'Комплексный ремонт (9 500 ₽) окупается примерно с ' + needed + ' спасённых записей.';
+      }
+      rangeCheck.addEventListener('input', updateCalc);
+      rangeLeads.addEventListener('input', updateCalc);
+      updateCalc();
+
+      // Modal
+      var modalBackdrop = document.getElementById('modalBackdrop');
+      var userPlan = document.getElementById('userPlan');
+      var toast = document.getElementById('toast');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      }
+
+      function openModal(plan) {
+        if (plan) userPlan.value = plan;
+        modalBackdrop.classList.add('open');
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('openRequestBtn').addEventListener('click', function () {
+        openModal('Бесплатный экспресс-аудит форм');
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      var planBtns = document.querySelectorAll('.choose-plan');
+      for (var i = 0; i < planBtns.length; i++) {
+        planBtns[i].addEventListener('click', function () {
+          openModal(this.getAttribute('data-plan'));
+        });
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var site = document.getElementById('userSite').value.trim();
+        var contact = document.getElementById('userContact').value.trim();
+        var plan = userPlan.value.trim();
+        var text = 'Заявка с fix-lead.ru\nСайт: ' + site + '\nКонтакт: ' + contact + '\nЗадача: ' + plan;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Заявка скопирована — открываю Telegram');
+          }).catch(function () {
+            showToast('Открываю Telegram');
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          showToast('Заявка скопирована');
+        }
+        window.open('https://t.me/+79172546029', '_blank', 'noopener');
+        closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
